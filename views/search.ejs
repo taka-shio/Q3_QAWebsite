@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | 授業質問・解決Q&amp;A</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1><%= title %></h1>
+    <%- include('partials/search-form') %>
+    <%- include('partials/question-list') %>
+  </main>
+</body>
+</html>

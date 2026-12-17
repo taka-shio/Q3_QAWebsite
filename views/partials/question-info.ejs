@@ -1,0 +1,5 @@
+<p class="meta">
+  カテゴリ <%= question.category %> ／ 投稿者 <%= question.author %> ／
+  投稿日時 <time><%= question.createdAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></time>
+</p>
+<p class="post-content"><%= question.content %></p>

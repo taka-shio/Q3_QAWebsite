@@ -1,0 +1,10 @@
+<% if (questions.length === 0) { %>
+  <p>該当する質問がありません</p>
+<% } %>
+
+<% for (var question of questions) { %>
+  <article class="post">
+    <h2><a href="/detail/<%= question.id %>"><%= question.title %></a></h2>
+    <%- include('question-info', { question }) %>
+  </article>
+<% } %>

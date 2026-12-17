@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | 授業質問・解決Q&amp;A</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1><%= title %></h1>
+    <form class="entry-form" action="/create" method="post">
+      <%- include('partials/question-fields', { question: { title: '', content: '', category: '' } }) %>
+
+      <label for="question-author">投稿者名</label>
+      <input id="question-author" name="author" required>
+
+      <button type="submit">投稿する</button>
+    </form>
+  </main>
+</body>
+</html>

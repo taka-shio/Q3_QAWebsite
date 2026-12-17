@@ -1,0 +1,13 @@
+<label for="question-title">質問タイトル</label>
+<input id="question-title" name="title" value="<%= question.title %>" required>
+
+<label for="question-content">質問内容</label>
+<textarea id="question-content" name="content" rows="6" required><%= question.content %></textarea>
+
+<label for="question-category">カテゴリ</label>
+<select id="question-category" name="category" required>
+  <option value="">選択してください</option>
+  <% for (var category of categories) { %>
+    <option value="<%= category %>" <% if (category === question.category) { %>selected<% } %>><%= category %></option>
+  <% } %>
+</select>

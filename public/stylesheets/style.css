@@ -1,0 +1,74 @@
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  background: #fff;
+  color: #222;
+  font: 1rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: #164a90;
+}
+
+.site-header, .site-header nav, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header {
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.search-form, .post {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+
+.post h1, .post h2, .meta {
+  margin-top: 0;
+}
+
+.meta {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.post-content {
+  white-space: pre-wrap;
+}
+
+.answer {
+  background: #f5f6f8;
+}
+
+.entry-form, .search-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input, select, textarea, button {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.danger {
+  color: #9c1c22;
+}

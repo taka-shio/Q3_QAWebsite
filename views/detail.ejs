@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | 授業質問・解決Q&amp;A</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <article class="post">
+      <h1><%= title %></h1>
+      <%- include('partials/question-info') %>
+      <div class="actions">
+        <a href="/update/<%= question.id %>">質問を編集</a>
+        <form action="/delete/<%= question.id %>" method="post"
+              onsubmit="return confirm('質問とすべての回答を削除しますか？');">
+          <button class="danger" type="submit">質問を削除</button>
+        </form>
+      </div>
+    </article>
+
+    <section>
+      <h2>回答（<%= question.answers.length %>件）</h2>
+      <% if (question.answers.length === 0) { %>
+        <p>まだ回答がありません。</p>
+      <% } %>
+      <% for (var answer of question.answers) { %>
+        <article class="post answer">
+          <p class="meta">
+            回答者 <%= answer.author %> ／
+            投稿日時 <time><%= answer.createdAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></time>
+          </p>
+          <p class="post-content"><%= answer.content %></p>
+          <form action="/answer/delete/<%= answer.id %>" method="post">
+            <button class="danger" type="submit">回答を削除</button>
+          </form>
+        </article>
+      <% } %>
+    </section>
+
+    <section>
+      <h2>回答を投稿</h2>
+      <form class="entry-form" action="/answer/<%= question.id %>" method="post">
+        <label for="answer-author">回答者名</label>
+        <input id="answer-author" name="author" required>
+
+        <label for="answer-content">回答内容</label>
+        <textarea id="answer-content" name="content" rows="5" required></textarea>
+
+        <button type="submit">回答する</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

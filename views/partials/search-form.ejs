@@ -1,0 +1,14 @@
+<form class="search-form" action="/search" method="get">
+  <label for="keyword">タイトル・内容のキーワード</label>
+  <input id="keyword" type="search" name="keyword" value="<%= keyword %>">
+
+  <label for="search-category">カテゴリ</label>
+  <select id="search-category" name="category">
+    <option value="">すべて</option>
+    <% for (var option of categories) { %>
+      <option value="<%= option %>" <% if (option === category) { %>selected<% } %>><%= option %></option>
+    <% } %>
+  </select>
+
+  <button type="submit">検索</button>
+</form>
