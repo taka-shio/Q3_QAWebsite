@@ -1,6 +1,6 @@
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
-const { defineConfig, env } = require("prisma/config");
+const { defineConfig } = require("prisma/config");
 
 module.exports = defineConfig({
   schema: "prisma/schema.prisma",
@@ -12,6 +12,6 @@ module.exports = defineConfig({
   engine: "classic",
 
   datasource: {
-    url: env("DATABASE_URL"),
+    url: process.env.DATABASE_URL_UNPOOLED || "",
   },
 });
