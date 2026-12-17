@@ -10,10 +10,16 @@ router.get('/:id', async function(req, res, next) {
     return next(createError(400, '質問IDが不正です。'));
   }
 
+  var currentUser = res.locals.currentUser;
+  var answers = { orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] };
+  if (currentUser) {
+    answers.include = { likes: { where: { userId: currentUser.id }, select: { userId: true } } };
+  }
+
   try {
     var question = await prisma.question.findUnique({
       where: { id },
-      include: { answers: { orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] } }
+      include: { answers }
     });
 
     if (!question) {

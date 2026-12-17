@@ -13,8 +13,12 @@
     <form class="entry-form" action="/create" method="post">
       <%- include('partials/question-fields', { question: { title: '', content: '', category: '' } }) %>
 
-      <label for="question-author">投稿者名</label>
-      <input id="question-author" name="author" required>
+      <% if (currentUser) { %>
+        <p>投稿者名 <%= currentUser.username %></p>
+      <% } else { %>
+        <label for="question-author">投稿者名</label>
+        <input id="question-author" name="author" required>
+      <% } %>
 
       <button type="submit">投稿する</button>
     </form>

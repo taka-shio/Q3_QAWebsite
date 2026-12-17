@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | 授業質問・解決Q&amp;A</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1><%= title %></h1>
+    <form class="entry-form" action="/register" method="post">
+      <label for="username">ユーザー名（半角英数字・アンダースコア、3〜30文字）</label>
+      <input id="username" name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,30}" required>
+      <label for="password">パスワード（15〜128文字）</label>
+      <input id="password" type="password" name="password" autocomplete="new-password" minlength="15" maxlength="128" required>
+      <button type="submit">登録する</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -10,9 +10,11 @@ router.get('/', function(req, res) {
 
 router.post('/', async function(req, res, next) {
   var form = req.body || {};
+  var currentUser = res.locals.currentUser;
   var title = readText(form.title);
   var content = readText(form.content);
-  var author = readText(form.author);
+  var author = currentUser ? currentUser.username : readText(form.author);
+  var authorId = currentUser ? currentUser.id : null;
   var category = form.category;
 
   if (!title || !content || !author || !categories.includes(category)) {
@@ -21,7 +23,7 @@ router.post('/', async function(req, res, next) {
 
   try {
     await prisma.question.create({
-      data: { title, content, author, category }
+      data: { title, content, author, category, authorId }
     });
     res.redirect('/');
   } catch (err) {

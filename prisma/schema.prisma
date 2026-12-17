@@ -13,22 +13,54 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id           Int          @id @default(autoincrement())
+  username     String       @unique
+  passwordHash String
+  sessions     Session[]
+  questions    Question[]
+  answerLikes  AnswerLike[]
+}
+
+model Session {
+  tokenHash String   @id
+  expiresAt DateTime
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 model Question {
-  id        Int      @id @default(autoincrement())
-  title     String
-  content   String
-  author    String
-  category  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  answers   Answer[]
+  id           Int      @id @default(autoincrement())
+  title        String
+  content      String
+  author       String
+  category     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  authorId     Int?
+  authorUser   User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  answers      Answer[] @relation("QuestionAnswers")
+  bestAnswerId Int?     @unique
+  bestAnswer   Answer?  @relation("QuestionBestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
 }
 
 model Answer {
-  id         Int      @id @default(autoincrement())
+  id         Int          @id @default(autoincrement())
   author     String
   content    String
-  createdAt  DateTime @default(now())
+  createdAt  DateTime     @default(now())
   questionId Int
-  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  question   Question     @relation("QuestionAnswers", fields: [questionId], references: [id], onDelete: Cascade)
+  bestFor    Question?    @relation("QuestionBestAnswer")
+  likeCount  Int          @default(0)
+  likes      AnswerLike[]
+}
+
+model AnswerLike {
+  answerId Int
+  userId   Int
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([answerId, userId])
 }

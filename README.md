@@ -2,6 +2,8 @@
 
 学生同士で質問と回答を共有するExpressアプリです。質問の投稿・一覧・詳細・編集・削除、回答の投稿・削除、キーワードとカテゴリによる検索ができます。
 
+ユーザー登録とログインをすると、自分がログイン中に投稿した質問でベストアンサーを選べます。回答へのいいねの追加・取り消しもできます。以前の質問やゲストの質問も引き続き表示されます。
+
 ## セットアップと起動
 
 1. Node.jsとPostgreSQLを用意し、PostgreSQLにこのアプリ専用の空のデータベース `qa_db` を作成します。このプロジェクトでは Node.js 24 と Prisma 6.19.3 を使用しています。
@@ -29,6 +31,8 @@ pg_ctl -D .local-postgres -l .local-postgres/server.log -o '-h 127.0.0.1 -p 5543
 ```sh
 export DATABASE_URL='postgresql://qa_local@127.0.0.1:55432/qa_db?schema=public'
 export DATABASE_URL_UNPOOLED="$DATABASE_URL"
+npm run build
+npx prisma migrate deploy
 npm start
 ```
 

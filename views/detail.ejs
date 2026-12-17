@@ -25,17 +25,40 @@
       <h2>回答（<%= question.answers.length %>件）</h2>
       <% if (question.answers.length === 0) { %>
         <p>まだ回答がありません。</p>
+      <% } else if (!currentUser) { %>
+        <p>いいねするには<a href="/login">ログイン</a>してください。</p>
       <% } %>
       <% for (var answer of question.answers) { %>
         <article class="post answer">
+          <% if (answer.id === question.bestAnswerId) { %>
+            <p><strong>ベストアンサー</strong></p>
+          <% } %>
           <p class="meta">
             回答者 <%= answer.author %> ／
             投稿日時 <time><%= answer.createdAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></time>
           </p>
           <p class="post-content"><%= answer.content %></p>
-          <form action="/answer/delete/<%= answer.id %>" method="post">
-            <button class="danger" type="submit">回答を削除</button>
-          </form>
+          <div class="actions">
+            <span>いいね <%= answer.likeCount %>件</span>
+            <% if (currentUser) { %>
+              <form action="/like/<%= answer.id %>" method="post">
+                <% if (answer.likes.length > 0) { %>
+                  <button type="submit" name="action" value="remove">いいねを取り消す</button>
+                <% } else { %>
+                  <button type="submit" name="action" value="add">いいねする</button>
+                <% } %>
+              </form>
+            <% } %>
+            <% if (currentUser && currentUser.id === question.authorId && answer.id !== question.bestAnswerId) { %>
+              <form action="/best-answer/<%= question.id %>" method="post">
+                <input type="hidden" name="answerId" value="<%= answer.id %>">
+                <button type="submit">ベストアンサーにする</button>
+              </form>
+            <% } %>
+            <form action="/answer/delete/<%= answer.id %>" method="post">
+              <button class="danger" type="submit">回答を削除</button>
+            </form>
+          </div>
         </article>
       <% } %>
     </section>

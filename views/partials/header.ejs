@@ -3,5 +3,14 @@
   <nav aria-label="メインメニュー">
     <a href="/">トップページ</a>
     <a href="/create">新規投稿</a>
+    <% if (currentUser) { %>
+      <span><%= currentUser.username %></span>
+      <form action="/logout" method="post">
+        <button type="submit">ログアウト</button>
+      </form>
+    <% } else { %>
+      <a href="/register">ユーザー登録</a>
+      <a href="/login">ログイン</a>
+    <% } %>
   </nav>
 </header>
